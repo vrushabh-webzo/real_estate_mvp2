@@ -1,0 +1,60 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Instrument Sans Variable', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Instrument Sans Variable', sans-serif;
+  --color-ink: #231941;    /* evening plum: text, buttons */
+  --color-night: #1b1333;  /* dark sections */
+  --color-mist: #f6f4fb;   /* page */
+  --color-lilac: #e4dcf6;  /* quiet panels */
+  --color-lamp: #ffb84a;   /* the light left on */
+  --color-line: #d9d2e8;
+  --color-slate: #625879;
+  --color-violet: #5a3fcf; /* focus and controls */
+}
+
+@layer base {
+  html { scroll-padding-top: 96px; scrollbar-width: none; } /* the page still scrolls, the bar is just hidden */
+  html::-webkit-scrollbar { display: none; }
+  html:has(dialog[open]) { overflow: hidden; }
+  body { background: var(--color-mist); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 650; letter-spacing: -0.03em; line-height: 1.04; text-wrap: balance; }
+  button, select, label[for], summary { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-violet); outline-offset: 3px; }
+  ::selection { background: var(--color-lamp); color: var(--color-ink); }
+}
+
+@utility wrap { width: 100%; max-width: 1480px; margin-inline: auto; padding-inline: clamp(20px, 4.5vw, 72px); }
+@utility h-xl { font-size: clamp(2.2rem, 4.8vw, 4.6rem); }
+@utility h-lg { font-size: clamp(1.7rem, 2.9vw, 2.7rem); }
+
+/* The doorway shape used for photos across the site */
+@utility arch { border-radius: 999px 999px 0 0; }
+@utility leaf { border-top-left-radius: clamp(44px, 6vw, 88px); }
+
+/* Buy / Sell / Rent: three doors, the one you point at opens wider */
+.door { flex: 1 1 0; transition: flex-grow .6s cubic-bezier(.2,.8,.2,1); }
+.door img { filter: brightness(.42) saturate(.7); transition: filter .6s; }
+.door:hover img, .door:focus-visible img { filter: none; }
+@media (min-width: 768px) { .door:hover, .door:focus-visible { flex-grow: 1.7; } }
+@media (hover: none) { .door img { filter: brightness(.8); } }
+
+/* Footer wordmark: only an outline until the cursor brings the light (--x, --y) */
+.mark-line { overflow: visible; }
+.mark-line path { fill: none; stroke: rgb(255 184 74 / .6); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+.mark-light, .mark-fill { pointer-events: none; opacity: 0; transition: opacity .45s; }
+.mark-light {
+  position: absolute; left: -380px; top: -380px; width: 760px; height: 760px;
+  transform: translate(var(--x, 50vw), var(--y, 0px));
+  background: radial-gradient(closest-side, rgb(255 170 70 / .38), rgb(255 130 60 / .14) 45%, transparent);
+}
+.mark-fill {
+  color: #ffd27f;
+  mask-image: radial-gradient(circle 280px at var(--x, 50%) var(--y, 50%), #000 15%, transparent);
+}
+.mark-fill svg { overflow: visible; filter: drop-shadow(0 0 10px rgb(255 184 74 / .8)) drop-shadow(0 0 32px rgb(255 140 50 / .6)); }
+@media (hover: hover) { .mark:hover .mark-light, .mark:hover .mark-fill { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; scroll-behavior: auto !important; }
+}
