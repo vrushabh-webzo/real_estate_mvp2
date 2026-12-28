@@ -25,5 +25,10 @@ export const properties = [
 
 export const areas = [...new Set(properties.map((x) => x.area))].sort()
 export const types = ['house', 'villa', 'townhouse', 'apartment']
-export const money = (x) => `$${x.price.toLocaleString('en-US')}${x.deal === 'rent' ? ' / month' : ''}`
+export const formatCurrency = (amount) => new Intl.NumberFormat('en-IN', {
+  style: 'currency',
+  currency: 'INR',
+  maximumFractionDigits: 0,
+}).format(amount)
+export const money = (x) => `${formatCurrency(x.price)}${x.deal === 'rent' ? ' / month' : ''}`
 export const byId = (id) => properties.find((x) => x.id === id)

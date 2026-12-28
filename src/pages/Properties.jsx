@@ -3,7 +3,7 @@ import { Search } from 'lucide-react'
 import { BedButtons, DealSwitch, Dropdown, Pills } from '../components/property/FilterControls'
 import PageHead from '../components/common/PageHead'
 import PropertyCard from '../components/property/PropertyCard'
-import { areas, types } from '../data/properties'
+import { areas, formatCurrency, types } from '../data/properties'
 import { resetFilters, selectResults, setFilters } from '../store/filtersSlice'
 
 const caps = {
@@ -38,7 +38,7 @@ export default function Properties() {
             <BedButtons value={f.beds} onChange={set('beds')} />
             <Dropdown label="Highest price" value={f.maxPrice} onChange={(e) => set('maxPrice')(+e.target.value)} className="min-w-48 flex-1 sm:max-xl:max-w-xs">
               <option value="0">No limit</option>
-              {caps[f.deal].map((n) => <option key={n} value={n}>${n.toLocaleString('en-US')}</option>)}
+              {caps[f.deal].map((n) => <option key={n} value={n}>{formatCurrency(n)}</option>)}
             </Dropdown>
           </div>
         </div>
