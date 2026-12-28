@@ -32,7 +32,7 @@ export default function Header() {
         <Link to="/" aria-label="Arcova, home"><Logo className="h-[20px]" /></Link>
         <nav aria-label="Main" className="hidden gap-7 text-[15px] lg:flex">
           {links.map(([to, label]) => (
-            <NavLink key={to} to={to} className={({ isActive }) => `py-2 underline-offset-8 hover:underline ${isActive ? 'underline' : ''}`}>{label}</NavLink>
+            <NavLink key={to} to={to} className="main-nav-link py-2">{label}</NavLink>
           ))}
         </nav>
         <div className="flex items-center gap-2">
