@@ -1,4 +1,4 @@
-// Sample listings. Replace with your own data or an API call.
+// Sample listings with indicative INR sale prices and monthly rents.
 const L = {
   living: ['1600607687939-ce8a6c25118c', '1600210492486-724fe5c67fb0', '1618221195710-dd6b41faaea6', '1616486338812-3dadae4b4ace', '1554995207-c18c203602cb'],
   kitchen: ['1484154218962-a197022b5858', '1556912173-3bb406ef7e77'],

@@ -7,8 +7,8 @@ import { areas, formatCurrency, types } from '../data/properties'
 import { resetFilters, selectResults, setFilters } from '../store/filtersSlice'
 
 const caps = {
-  buy: [1000000, 1500000, 2500000, 5000000],
-  rent: [3500, 4000, 5000, 10000],
+  buy: [10000000, 20000000, 30000000, 50000000, 100000000],
+  rent: [25000, 50000, 100000, 200000, 500000],
 }
 const typeOptions = [['any', 'Any type'], ...types.map((t) => [t, t[0].toUpperCase() + t.slice(1)])]
 

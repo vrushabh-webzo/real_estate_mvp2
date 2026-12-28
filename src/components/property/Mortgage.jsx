@@ -17,7 +17,7 @@ export default function Mortgage({ price = 900000 }) {
   return (
     <div className="grid gap-10 md:grid-cols-2">
       <div className="grid gap-5 text-lg">
-        {row('price', 'Home price', 200000, 8000000, 5000, formatCurrency(v.price))}
+        {row('price', 'Home price', 200000, 100000000, 100000, formatCurrency(v.price))}
         {row('down', 'Down payment', 0, 80, 1, `${v.down}%`)}
         {row('rate', 'Interest rate', 0, 12, 0.1, `${v.rate.toFixed(1)}%`)}
         {row('years', 'Loan length', 10, 30, 5, `${v.years} years`)}
